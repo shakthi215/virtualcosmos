@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+:root,
+:root[data-theme='light'] {
+  --cosmos-bg: #f4f7ff;
+  --cosmos-deep: #e8eefc;
+  --cosmos-surface: rgba(255, 255, 255, 0.84);
+  --cosmos-border: rgba(99, 128, 186, 0.34);
+  --cosmos-glow: rgba(96, 165, 250, 0.12);
+  --text-primary: #10203f;
+  --text-secondary: #48628f;
+  --text-tertiary: #6981ad;
+  --accent-blue: #60a5fa;
+  --accent-purple: #a78bfa;
+  --accent-cyan: #67e8f9;
+  --hero-glow: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(96, 165, 250, 0.14) 0%, transparent 70%);
+  --scanline: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.32), transparent);
+  --panel-shadow: 0 18px 50px rgba(96, 165, 250, 0.12), inset 0 1px 0 rgba(255,255,255,0.7);
+  --btn-bg: linear-gradient(135deg, rgba(96,165,250,0.18), rgba(167,139,250,0.18));
+  --btn-bg-hover: linear-gradient(135deg, rgba(96,165,250,0.28), rgba(167,139,250,0.28));
+  --btn-color: #315ca8;
+  --btn-color-hover: #21498f;
+  --input-bg: rgba(255, 255, 255, 0.78);
+  --input-placeholder: rgba(50, 74, 122, 0.5);
+  --scrollbar: rgba(96, 165, 250, 0.35);
+  --tab-bg: rgba(255,255,255,0.78);
+  --message-bg: rgba(255,255,255,0.7);
+  --message-border: rgba(99, 128, 186, 0.18);
+  --button-muted-bg: rgba(255,255,255,0.55);
+  --panel-overlay: rgba(255,255,255,0.56);
+  --line-soft: rgba(96,165,250,0.14);
+  --line-softer: rgba(96,165,250,0.1);
+  --minimap-bg: rgba(232, 238, 252, 0.96);
+}
+
+:root[data-theme='dark'] {
+  --cosmos-bg: #020408;
+  --cosmos-deep: #050b15;
+  --cosmos-surface: rgba(10, 20, 40, 0.85);
+  --cosmos-border: rgba(96, 165, 250, 0.2);
+  --cosmos-glow: rgba(96, 165, 250, 0.15);
+  --text-primary: #e2e8f0;
+  --text-secondary: #9fb2cb;
+  --text-tertiary: #7f93af;
+  --hero-glow: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(96,165,250,0.06) 0%, transparent 70%);
+  --scanline: linear-gradient(90deg, transparent, rgba(96,165,250,0.4), transparent);
+  --panel-shadow: 0 0 40px rgba(96, 165, 250, 0.06), inset 0 1px 0 rgba(255,255,255,0.04);
+  --btn-bg: linear-gradient(135deg, rgba(96,165,250,0.15), rgba(167,139,250,0.15));
+  --btn-bg-hover: linear-gradient(135deg, rgba(96,165,250,0.25), rgba(167,139,250,0.25));
+  --btn-color: #93c5fd;
+  --btn-color-hover: #bfdbfe;
+  --input-bg: rgba(15, 25, 50, 0.8);
+  --input-placeholder: rgba(148,163,184,0.4);
+  --scrollbar: rgba(96, 165, 250, 0.3);
+  --tab-bg: rgba(5,15,30,0.9);
+  --message-bg: rgba(255,255,255,0.04);
+  --message-border: rgba(255,255,255,0.06);
+  --button-muted-bg: rgba(255,255,255,0.03);
+  --panel-overlay: rgba(0,0,0,0.3);
+  --line-soft: rgba(96,165,250,0.1);
+  --line-softer: rgba(96,165,250,0.08);
+  --minimap-bg: rgba(2,4,8,0.8);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--cosmos-bg);
+  font-family: 'Space Mono', monospace;
+  color: var(--text-primary);
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 2px; }
+
+@keyframes pulse-ring { 0% { transform: scale(0.8); opacity: 0.8; } 100% { transform: scale(2.5); opacity: 0; } }
+@keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+@keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes typing-dot { 0%, 80%, 100% { transform: scale(0.8); opacity: 0.4; } 40% { transform: scale(1.2); opacity: 1; } }
+@keyframes scanline { 0% { top: -10%; } 100% { top: 110%; } }
+@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.animate-fadeInUp { animation: fadeInUp 0.4s ease forwards; }
+.font-orbitron { font-family: 'Orbitron', monospace; }
+
+.holo-panel {
+  background: var(--cosmos-surface);
+  border: 1px solid var(--cosmos-border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: var(--panel-shadow);
+}
+
+.holo-text {
+  background: linear-gradient(135deg, #60a5fa, #a78bfa, #67e8f9);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+.btn-cosmos {
+  background: var(--btn-bg);
+  border: 1px solid rgba(96,165,250,0.35);
+  color: var(--btn-color);
+  transition: all 0.2s ease;
+  font-family: 'Orbitron', monospace;
+  letter-spacing: 0.05em;
+}
+.btn-cosmos:hover {
+  background: var(--btn-bg-hover);
+  border-color: rgba(96,165,250,0.6);
+  box-shadow: 0 0 20px rgba(96,165,250,0.2);
+  color: var(--btn-color-hover);
+}
+
+.input-cosmos {
+  background: var(--input-bg);
+  border: 1px solid var(--cosmos-border);
+  color: var(--text-primary);
+  font-family: 'Space Mono', monospace;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-cosmos:focus {
+  outline: none;
+  border-color: rgba(96,165,250,0.5);
+  box-shadow: 0 0 15px rgba(96,165,250,0.1);
+}
+.input-cosmos::placeholder { color: var(--input-placeholder); }
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--cosmos-border);
+  background: var(--cosmos-surface);
+  color: var(--text-primary);
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+  border-color: rgba(96,165,250,0.55);
+  box-shadow: 0 12px 24px rgba(96,165,250,0.12);
+}
+
+@media (max-width: 767px) {
+  .theme-toggle {
+    padding: 8px 12px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+}
